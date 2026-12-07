@@ -9,8 +9,9 @@ from game.game_config import GameConfig
 gconf: GameConfig = GameConfig()
 
 pg.init()
-screen: pg.Surface = pg.display.set_mode(((gconf.cell * gconf.width) + 2,
-                                          (gconf.cell * gconf.height) + 50))
+
+screen: pg.Surface = pg.display.set_mode((gconf.cell * 20 + gconf.padding_x,
+                                          gconf.cell * 20 + gconf.padding_y))
 clock: pg.time.Clock = pg.time.Clock()
 
 
@@ -46,6 +47,7 @@ def main() -> int:
                 screen.fill((0, 0, 0))
                 game.draw_maze()
                 check_pacgums_collision(pacman, pacgums)
+                draw_hud(screen)
                 for gum in pacgums:
                     gum.draw()
                 pacman.draw()

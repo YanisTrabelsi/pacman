@@ -2,33 +2,51 @@ import pygame as pg
 from .game_config import GameConfig
 
 
-conf: GameConfig = GameConfig()
+gconf: GameConfig = GameConfig()
 
 
 class Game():
     def __init__(self, screen: pg.Surface, grid: list) -> None:
         self.screen = screen
         self.grid = grid
-        self.cell = conf.cell
+        self.cell = gconf.cell
         self.pacgums: list = []
         self.menu_ui: list = []
         self.pause_ui: list = []
 
     def draw_maze(self) -> None:
-        y: int = 0
+        y: int = gconf.padding_x // 2
         for line in self.grid:
-            x: int = 0
+            x: int = gconf.padding_y // 2
             for cell in line:
                 if cell == 15:
-                    pg.draw.rect(self.screen, (255, 215, 0), (x, y, self.cell, self.cell))
+                    pg.draw.rect(self.screen,
+                                 (255, 215, 0),
+                                 (x, y, self.cell, self.cell))
                 if cell & 1:
-                    pg.draw.line(self.screen, (0, 0, 255), (x, y), (x + self.cell, y), 2)
+                    pg.draw.line(self.screen,
+                                 (0, 0, 255),
+                                 (x, y),
+                                 (x + self.cell, y),
+                                 2)
                 if cell & 2:
-                    pg.draw.line(self.screen, (0, 0, 255), (x + self.cell, y), (x + self.cell, y + self.cell), 2)
+                    pg.draw.line(self.screen,
+                                 (0, 0, 255),
+                                 (x + self.cell, y),
+                                 (x + self.cell, y + self.cell),
+                                 2)
                 if cell & 4:
-                    pg.draw.line(self.screen, (0, 0, 255), (x, y + self.cell), (x + self.cell, y + self.cell), 2)
+                    pg.draw.line(self.screen,
+                                 (0, 0, 255),
+                                 (x, y + self.cell),
+                                 (x + self.cell, y + self.cell),
+                                 2)
                 if cell & 8:
-                    pg.draw.line(self.screen, (0, 0, 255), (x, y), (x, y + self.cell), 2)
+                    pg.draw.line(self.screen,
+                                 (0, 0, 255),
+                                 (x, y),
+                                 (x, y + self.cell),
+                                 2)
                 x = x + self.cell
 
             y = y + self.cell

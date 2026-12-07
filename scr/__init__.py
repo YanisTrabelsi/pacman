@@ -7,6 +7,7 @@ from .scr_draw_score import draw_score
 from .scr_create_score_file import create_score_file
 from .scr_draw_pause import draw_pause
 from .scr_draw_pause import instanciate_pause_ui
+from .scr_draw_hud import draw_hud
 
 __all__ = ['check_pacgums_collision',
            'get42_cells',
@@ -16,4 +17,5 @@ __all__ = ['check_pacgums_collision',
            'draw_score',
            'create_score_file',
            'draw_pause',
-           'instanciate_pause_ui']
+           'instanciate_pause_ui',
+           'draw_hud']

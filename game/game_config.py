@@ -87,6 +87,8 @@ class GameConfig:
     ghosts_spawn_x: int = d["ghosts_spawn_x"]
     ghosts_spawn_y: int = d["ghosts_spawn_y"]
     score: int = 0
+    padding_x: int = 200
+    padding_y: int = 200
 
 
 gconf: GameConfig = GameConfig()

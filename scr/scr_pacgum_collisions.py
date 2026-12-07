@@ -5,6 +5,6 @@ gconf: GameConfig = GameConfig()
 
 def check_pacgums_collision(pacman, pacgums: list) -> None:
     for pacgum in pacgums:
-        if pacgum.x == pacman.x and pacgum.y == pacman.y:
+        if pacgum.x - gconf.padding_x // 2 == pacman.x and pacgum.y - gconf.padding_y // 2 == pacman.y:
             pacgums.remove(pacgum)
-            gconf.score += pacgum.score
+            GameConfig.score += pacgum.score

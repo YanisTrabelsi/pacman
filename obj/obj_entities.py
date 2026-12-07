@@ -54,5 +54,6 @@ class Entity(ABC):
     def draw(self) -> None:
         pg.draw.circle(self.screen,
                        (255, 255, 255),
-                       (self.x, self.y),
+                       (self.x + gconf.padding_x // 2,
+                        self.y + gconf.padding_y // 2),
                        gconf.cell // 3)
