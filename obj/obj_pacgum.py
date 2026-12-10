@@ -26,7 +26,9 @@ class Pacgum(Gum):
         for i in range(column):
             x: int = (i * gconf.cell) + pacgum_padding + gconf.padding_x // 2
             for j in range(row):
-                y: int = (j * gconf.cell) + pacgum_padding + gconf.padding_y // 2
+                y: int = (
+                    (j * gconf.cell) + pacgum_padding + gconf.padding_y // 2
+                )
                 pacgum: Pacgum = Pacgum(self.grid, self.screen)
                 pacgum.x = x
                 pacgum.y = y
@@ -34,7 +36,10 @@ class Pacgum(Gum):
 
         for cell in cells_42:
             for pacgum in pacgums:
-                if pacgum.x == cell[0] + pacgum_padding and pacgum.y == cell[1] + pacgum_padding:
+                if (
+                    pacgum.x == cell[0] + pacgum_padding
+                    and pacgum.y == cell[1] + pacgum_padding
+                ):
                     pacgums.remove(pacgum)
 
         nb_to_remove = len(pacgums) - nb_pacgum

@@ -29,7 +29,9 @@ try:
                         len_lines -= 1
                 continue
             try:
-                json.loads(f"{{{line.translate(str.maketrans('', '', ', \t\n'))}}}")
+                json.loads(
+                    f"{{{line.translate(str.maketrans('', '', ', \t\n'))}}}"
+                )
                 if ',' not in line:
                     if i == 0 or i == len_lines - 1:
                         continue
@@ -39,7 +41,9 @@ try:
                 del lines[i]
                 len_lines -= 1
                 print(f"\033[31m[Error]\033[0m {file} at line {i}")
-                print("\033[33m[Notice]\033[0m Deleted or Replaced by default value")
+                print(
+                    "\033[33m[Notice]\033[0m Deleted or Replaced by default value"
+                )
                 continue
         with open(file, "w") as f:
             for line in lines:
