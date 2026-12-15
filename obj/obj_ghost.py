@@ -100,6 +100,18 @@ class Ghost(Entity):
         self.wanted_speed = 1
         self.edible_until = now + 6.0
 
+    def respawn(self, release_time: float) -> None:
+        self.x = self.spawn_x
+        self.y = self.spawn_y
+        self.direction = None
+        self.wanted_dir = None
+        self.speed = 2
+        self.wanted_speed = 2
+        self.is_edible = False
+        self.is_eaten = False
+        self.is_waiting = True
+        self.wait_until = release_time
+
     def ghost_move(self, pacman: tuple[int, int], now: float) -> None:
 
         start_cell: tuple[int, int] = (self.x // self.cell_size, self.y // self.cell_size)
@@ -127,7 +139,7 @@ class Ghost(Entity):
             else:
                 if self._is_centered():
                     self.is_waiting = True
-                    self.wait_until = now + 4.0
+                    self.wait_until = now + 2.0
                     return
 
         elif start_cell == pacman_cell:

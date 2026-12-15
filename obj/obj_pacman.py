@@ -9,8 +9,25 @@ gconf: GameConfig = GameConfig()
 class Pacman(Entity):
     def __init__(self, grid: list, screen: Surface) -> None:
         super().__init__(grid=grid, screen=screen)
-        self.x = (gconf.pacman_spawn_x * self.cell_size) + (self.cell_size // 2) + 1
-        self.y = (gconf.pacman_spawn_y * self.cell_size) + (self.cell_size // 2) + 1
+        self.spawn_x = (
+            (gconf.pacman_spawn_x * self.cell_size) + (self.cell_size // 2) + 1
+        )
+        self.spawn_y = (
+            (gconf.pacman_spawn_y * self.cell_size) + (self.cell_size // 2) + 1
+        )
+        self.x = (
+            (gconf.pacman_spawn_x * self.cell_size) + (self.cell_size // 2) + 1
+        )
+        self.y = (
+            (gconf.pacman_spawn_y * self.cell_size) + (self.cell_size // 2) + 1
+        )
+        self.cheat_is_activate: bool = False
+
+    def respawn(self) -> None:
+        self.x = self.spawn_x
+        self.y = self.spawn_y
+        self.direction = None
+        self.wanted_dir = None
 
     def get_key_direction(self):
         keys = key.get_pressed()

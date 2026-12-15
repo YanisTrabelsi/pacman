@@ -11,6 +11,7 @@ class Game():
         self.grid = grid
         self.cell = gconf.cell
         self.pacgums: list = []
+        self.ghosts: list = []
         self.menu_ui: list = []
         self.pause_ui: list = []
 

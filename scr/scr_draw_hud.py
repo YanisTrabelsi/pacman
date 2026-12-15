@@ -13,7 +13,7 @@ def draw_hud(screen: pg.Surface) -> None:
                                   (255, 255, 255),
                                   font="res/Emulogic-zrEw.ttf")
 
-    for i in range(gconf.lives):
+    for i in range(GameConfig.lives):
         lifetxt: TextArea = TextArea(screen,
                                       (screen_x - gconf.padding_x - i * 35, 0),
                                       "O",

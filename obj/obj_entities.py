@@ -20,17 +20,27 @@ class Entity(ABC):
         column: int = self.x // self.cell_size
         line: int = self.y // self.cell_size
         middle_line: int = line * self.cell_size + (self.cell_size // 2) + 1
-        middle_column: int = column * self.cell_size + (self.cell_size // 2) + 1
+        middle_column: int = (
+            column * self.cell_size + (self.cell_size // 2) + 1
+        )
         cell: int = self.grid[line][column]
 
         if direction == "left":
-            return self.y == middle_line and (not cell & 8 or self.x > middle_column)
+            return self.y == middle_line and (
+                not cell & 8 or self.x > middle_column
+            )
         if direction == "right":
-            return self.y == middle_line and (not cell & 2 or self.x < middle_column)
+            return self.y == middle_line and (
+                not cell & 2 or self.x < middle_column
+            )
         if direction == "up":
-            return self.x == middle_column and (not cell & 1 or self.y > middle_line)
+            return self.x == middle_column and (
+                not cell & 1 or self.y > middle_line
+            )
         if direction == "down":
-            return self.x == middle_column and (not cell & 4 or self.y < middle_line)
+            return self.x == middle_column and (
+                not cell & 4 or self.y < middle_line
+            )
         return False
 
     def move(self) -> None:
@@ -51,9 +61,9 @@ class Entity(ABC):
             if self.direction == "down":
                 self.y += self.speed
 
-    def draw(self) -> None:
+    def draw(self, color: tuple[int, int, int]) -> None:
         pg.draw.circle(self.screen,
-                       (255, 255, 255),
+                       color,
                        (self.x + gconf.padding_x // 2,
                         self.y + gconf.padding_y // 2),
                        gconf.cell // 3)
