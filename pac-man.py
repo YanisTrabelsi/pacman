@@ -10,14 +10,14 @@ gconf: GameConfig = GameConfig()
 
 pg.init()
 
-screen: pg.Surface = pg.display.set_mode((gconf.cell * 20 + gconf.padding_x,
-                                          gconf.cell * 20 + gconf.padding_y))
+screen: pg.Surface = pg.display.set_mode(
+    (gconf.cell * 20 + gconf.padding_x, gconf.cell * 20 + gconf.padding_y)
+)
 clock: pg.time.Clock = pg.time.Clock()
 
 
 def instanciate_game() -> tuple[Game, Pacman]:
-    maze = MazeGenerator(size=(gconf.width, gconf.height),
-                         seed=gconf.seed)
+    maze = MazeGenerator(size=(gconf.width, gconf.height), seed=gconf.seed)
     maze.generate()
     grid = maze.maze
     game = Game(screen, grid)
