@@ -92,7 +92,6 @@ def check_data(d: dict) -> dict:
     # cell
     data = "cell"
     try:
-        # multiple de 4 : les fantomes avancent de 1, 2 ou 4 px
         if not isinstance(d[data], int) or d[data] <= 0 or d[data] % 4:
             d[data] = 40
     except KeyError:
@@ -101,9 +100,7 @@ def check_data(d: dict) -> dict:
     # speed
     data = "speed"
     try:
-        # doit diviser cell, sinon pacman ne passe jamais au centre des cases
-        if (not isinstance(d[data], int) or d[data] <= 0
-                or d["cell"] % d[data]):
+        if not isinstance(d[data], int) or d[data] <= 0 or d["cell"] % d[data]:
             d[data] = 2
     except KeyError:
         d[data] = 2
@@ -113,7 +110,11 @@ def check_data(d: dict) -> dict:
     try:
         if not isinstance(d[data], int):
             d[data] = 9
-        elif not isinstance(d[data], int) or d[data] < 0 or d[data] > d["width"] - 1:
+        elif (
+            not isinstance(d[data], int)
+            or d[data] < 0
+            or d[data] > d["width"] - 1
+        ):
             d[data] = 9
     except KeyError:
         d[data] = 9
@@ -123,7 +124,11 @@ def check_data(d: dict) -> dict:
     try:
         if not isinstance(d[data], int):
             d[data] = min(8, d["height"] - 1)
-        elif not isinstance(d[data], int) or d[data] < 0 or d[data] > d["height"] - 1:
+        elif (
+            not isinstance(d[data], int)
+            or d[data] < 0
+            or d[data] > d["height"] - 1
+        ):
             d[data] = min(8, d["height"] - 1)
     except KeyError:
         d[data] = min(8, d["height"] - 1)
@@ -133,7 +138,11 @@ def check_data(d: dict) -> dict:
     try:
         if not isinstance(d[data], int):
             d[data] = 0
-        elif not isinstance(d[data], int) or d[data] < 0 or d[data] > d["width"] - 1:
+        elif (
+            not isinstance(d[data], int)
+            or d[data] < 0
+            or d[data] > d["width"] - 1
+        ):
             d[data] = 0
     except KeyError:
         d[data] = 0
@@ -143,7 +152,11 @@ def check_data(d: dict) -> dict:
     try:
         if not isinstance(d[data], int):
             d[data] = 0
-        elif not isinstance(d[data], int) or d[data] < 0 or d[data] > d["height"] - 1:
+        elif (
+            not isinstance(d[data], int)
+            or d[data] < 0
+            or d[data] > d["height"] - 1
+        ):
             d[data] = 0
     except KeyError:
         d[data] = 0

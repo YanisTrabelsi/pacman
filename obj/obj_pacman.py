@@ -10,7 +10,6 @@ class Pacman(Entity):
     def __init__(self, grid: list, screen: Surface) -> None:
         super().__init__(grid=grid, screen=screen)
         spawn_x: int = gconf.pacman_spawn_x
-        # une case du '42' est fermee : on decale le spawn a droite
         while grid[gconf.pacman_spawn_y][spawn_x] == 15:
             spawn_x = (spawn_x + 1) % len(grid[0])
         self.spawn_x = (

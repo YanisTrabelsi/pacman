@@ -7,8 +7,9 @@ gconf: GameConfig = GameConfig()
 
 
 class Superpacgum(Gum):
-    def __init__(self, grid: list[list[int]],
-                 screen: pg.Surface, pacgums: list):
+    def __init__(
+        self, grid: list[list[int]], screen: pg.Surface, pacgums: list
+    ):
         super().__init__(grid=grid, screen=screen)
         self.pacgums: list = pacgums
         self.size: int = 5
@@ -22,13 +23,12 @@ class Superpacgum(Gum):
         if gconf.rng_super_pacgum:
             rng: int = rd.randrange(row)
             previous: int = rng
-            for i in range(0,  len(self.pacgums), row * 3):
+            for i in range(0, len(self.pacgums), row * 3):
+                superpacgum: Superpacgum = Superpacgum(
+                    self.grid, self.screen, self.pacgums
+                )
 
-                superpacgum: Superpacgum = Superpacgum(self.grid,
-                                                       self.screen,
-                                                       self.pacgums)
-
-                while (abs(previous - rng) <= column // row // 4):
+                while abs(previous - rng) <= column // row // 4:
                     rng: int = rd.randrange(row)
                 previous = rng
 
@@ -41,20 +41,23 @@ class Superpacgum(Gum):
                     superpacgum.y = self.pacgums[i].y
                 self.pacgums[i + rng] = superpacgum
         else:
-            # un superpacgum dans chaque coin (remplace le pacgum du coin,
-            # ou l'ajoute s'il a ete retire aleatoirement)
             padding: int = (gconf.cell // 2) + 1
-            corners: list[tuple[int, int]] = [(0, 0), (column - 1, 0),
-                                              (0, row - 1),
-                                              (column - 1, row - 1)]
+            corners: list[tuple[int, int]] = [
+                (0, 0),
+                (column - 1, 0),
+                (0, row - 1),
+                (column - 1, row - 1),
+            ]
             for corner_x, corner_y in corners:
-                corner_gum: Superpacgum = Superpacgum(self.grid,
-                                                      self.screen,
-                                                      self.pacgums)
-                corner_gum.x = (corner_x * gconf.cell + padding
-                                + gconf.padding_x // 2)
-                corner_gum.y = (corner_y * gconf.cell + padding
-                                + gconf.padding_y // 2)
+                corner_gum: Superpacgum = Superpacgum(
+                    self.grid, self.screen, self.pacgums
+                )
+                corner_gum.x = (
+                    corner_x * gconf.cell + padding + gconf.padding_x // 2
+                )
+                corner_gum.y = (
+                    corner_y * gconf.cell + padding + gconf.padding_y // 2
+                )
                 for i, pacgum in enumerate(self.pacgums):
                     if pacgum.x == corner_gum.x and pacgum.y == corner_gum.y:
                         self.pacgums[i] = corner_gum

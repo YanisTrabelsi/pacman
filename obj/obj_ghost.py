@@ -5,7 +5,6 @@ from pygame import Surface
 
 
 class Ghost(Entity):
-
     def __init__(self, grid: list, screen: Surface, x: int, y: int) -> None:
         super().__init__(grid=grid, screen=screen)
         self.x: int = (x * self.cell_size) + (self.cell_size // 2) + 1
@@ -22,10 +21,13 @@ class Ghost(Entity):
 
     def _is_centered(self) -> bool:
         half = self.cell_size // 2 + 1
-        return ((self.x - half) % self.cell_size == 0
-                and (self.y - half) % self.cell_size == 0)
+        return (self.x - half) % self.cell_size == 0 and (
+            self.y - half
+        ) % self.cell_size == 0
 
-    def _can_enter(self, nxt: tuple[int, int], previous: tuple[int, int]) -> bool:
+    def _can_enter(
+        self, nxt: tuple[int, int], previous: tuple[int, int]
+    ) -> bool:
 
         x, y = nxt
 
@@ -43,8 +45,18 @@ class Ghost(Entity):
 
     def _random_movement(self, start_cell: tuple[int, int]):
 
-        directions = {"left": (-1, 0), "right": (1, 0), "up": (0, -1), "down": (0, 1)}
-        opposite = {"left": "right", "right": "left", "up": "down", "down": "up"}
+        directions = {
+            "left": (-1, 0),
+            "right": (1, 0),
+            "up": (0, -1),
+            "down": (0, 1),
+        }
+        opposite = {
+            "left": "right",
+            "right": "left",
+            "up": "down",
+            "down": "up",
+        }
 
         valid = []
         for dirs, (dx, dy) in directions.items():
@@ -60,9 +72,16 @@ class Ghost(Entity):
             if self.direction is not None:
                 self.wanted_dir = opposite[self.direction]
 
-    def _find_short_path(self, goal: tuple[int, int], start_cell: tuple[int, int]) -> None:
+    def _find_short_path(
+        self, goal: tuple[int, int], start_cell: tuple[int, int]
+    ) -> None:
 
-        directions = {"left": (-1, 0), "right": (1, 0), "up": (0, -1), "down": (0, 1)}
+        directions = {
+            "left": (-1, 0),
+            "right": (1, 0),
+            "up": (0, -1),
+            "down": (0, 1),
+        }
 
         previous: dict = {start_cell: None}
         queue = deque([start_cell])
@@ -114,9 +133,18 @@ class Ghost(Entity):
 
     def ghost_move(self, pacman: tuple[int, int], now: float) -> None:
 
-        start_cell: tuple[int, int] = (self.x // self.cell_size, self.y // self.cell_size)
-        spawn_cell: tuple[int, int] = (self.spawn_x // self.cell_size, self.spawn_y // self.cell_size)
-        pacman_cell: tuple[int, int] = (pacman[0] // self.cell_size, pacman[1] // self.cell_size)
+        start_cell: tuple[int, int] = (
+            self.x // self.cell_size,
+            self.y // self.cell_size,
+        )
+        spawn_cell: tuple[int, int] = (
+            self.spawn_x // self.cell_size,
+            self.spawn_y // self.cell_size,
+        )
+        pacman_cell: tuple[int, int] = (
+            pacman[0] // self.cell_size,
+            pacman[1] // self.cell_size,
+        )
 
         if self.is_edible and now >= self.edible_until:
             self.is_edible = False
@@ -142,8 +170,10 @@ class Ghost(Entity):
                     self.wait_until = now + 2.0
                     return
 
-        elif (abs(self.x - pacman[0]) < self.cell_size // 2
-              and abs(self.y - pacman[1]) < self.cell_size // 2):
+        elif (
+            abs(self.x - pacman[0]) < self.cell_size // 2
+            and abs(self.y - pacman[1]) < self.cell_size // 2
+        ):
             if self.is_edible:
                 self.is_eaten = True
                 self.is_edible = False

@@ -11,8 +11,10 @@ gconf: GameConfig = GameConfig()
 pg.init()
 
 screen: pg.Surface = pg.display.set_mode(
-    (gconf.cell * gconf.width + gconf.padding_x,
-     gconf.cell * gconf.height + gconf.padding_y)
+    (
+        gconf.cell * gconf.width + gconf.padding_x,
+        gconf.cell * gconf.height + gconf.padding_y,
+    )
 )
 clock: pg.time.Clock = pg.time.Clock()
 
@@ -36,7 +38,6 @@ def instanciate_game() -> tuple[Game, Pacman]:
     game.pacgums = handler_pacgum.instanciate()
     handler_superpacgum: Superpacgum = Superpacgum(grid, screen, game.pacgums)
     handler_superpacgum.instanciate()
-    # un fantome dans chaque coin du labyrinthe
     corners: list[tuple[int, int]] = [
         (0, 0),
         (gconf.width - 1, 0),
@@ -84,7 +85,13 @@ def main() -> int:
                     if ghost.is_eaten:
                         ghost.draw(EATEN_GHOST_COLOR)
                     elif ghost.is_edible:
-                        ghost.draw(EDIBLE_GHOST_COLOR)
+                        time_left: float = (
+                            ghost.edible_until - chrono.elapsed()
+                        )
+                        if time_left < 2.0 and int(time_left * 4) % 2 == 0:
+                            ghost.draw((255, 255, 255))
+                        else:
+                            ghost.draw(EDIBLE_GHOST_COLOR)
                     else:
                         ghost.draw(color)
 

@@ -62,8 +62,9 @@ class Entity(ABC):
                 self.y += self.speed
 
     def draw(self, color: tuple[int, int, int]) -> None:
-        pg.draw.circle(self.screen,
-                       color,
-                       (self.x + gconf.padding_x // 2,
-                        self.y + gconf.padding_y // 2),
-                       gconf.cell // 3)
+        pg.draw.circle(
+            self.screen,
+            color,
+            (self.x + gconf.padding_x // 2, self.y + gconf.padding_y // 2),
+            gconf.cell // 3,
+        )
