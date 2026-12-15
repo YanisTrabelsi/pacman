@@ -5,7 +5,7 @@ gconf: GameConfig = GameConfig()
 
 def draw_hud(screen: pg.Surface) -> None:
     from obj import TextArea
-    screen_x: int =  gconf.cell * 20 + gconf.padding_x
+    screen_x: int = gconf.cell * gconf.width + gconf.padding_x
     scoretxt: TextArea = TextArea(screen,
                                   (gconf.padding_x // 2 * 2, 0),
                                   f"Score: {GameConfig.score}",
@@ -21,8 +21,6 @@ def draw_hud(screen: pg.Surface) -> None:
                                       (255, 255, 255),
                                       font="res/Pacfont-ZEBZ.ttf")
         lifetxt.draw()
-
-    print(GameConfig.score)
 
     scoretxt.draw()
     '''

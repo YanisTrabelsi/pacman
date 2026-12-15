@@ -34,8 +34,11 @@ class Pacgum(Gum):
 
         for cell in cells_42:
             for pacgum in pacgums:
-                if pacgum.x == cell[0] + pacgum_padding and pacgum.y == cell[1] + pacgum_padding:
+                if (pacgum.x == cell[0] + pacgum_padding + gconf.padding_x // 2
+                        and pacgum.y == cell[1] + pacgum_padding
+                        + gconf.padding_y // 2):
                     pacgums.remove(pacgum)
+                    break
 
         nb_to_remove = len(pacgums) - nb_pacgum
         for i in range(nb_to_remove):

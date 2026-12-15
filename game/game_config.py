@@ -51,6 +51,15 @@ try:
             d: dict = json.loads("{}")
             print(f"\033[31m[Error]\033[0m {e}")
             print("\033[33m[Notice]\033[0m Replaced by default value")
+except IndexError:
+    # fichier vide, sur une seule ligne ou illisible : pas de crash
+    with open(file, "r") as data:
+        try:
+            d = json.load(data)
+        except json.JSONDecodeError:
+            d = {}
+    if not isinstance(d, dict):
+        d = {}
 except PermissionError:
     print(
         "\033[31m[Error]\033[0m You don't have permissions to open config.json"

@@ -43,6 +43,9 @@ def draw_score(screen: pg.Surface) -> int:
             return -1
 
         for event in pg.event.get():
+            if event.type == pg.QUIT:
+                pg.event.post(event)  # traite par l'appelant
+                return False
             if event.type == pg.KEYDOWN:
                 if event.key == pg.K_q:
                     return False

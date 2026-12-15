@@ -142,7 +142,8 @@ class Ghost(Entity):
                     self.wait_until = now + 2.0
                     return
 
-        elif start_cell == pacman_cell:
+        elif (abs(self.x - pacman[0]) < self.cell_size // 2
+              and abs(self.y - pacman[1]) < self.cell_size // 2):
             if self.is_edible:
                 self.is_eaten = True
                 self.is_edible = False

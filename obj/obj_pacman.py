@@ -9,18 +9,18 @@ gconf: GameConfig = GameConfig()
 class Pacman(Entity):
     def __init__(self, grid: list, screen: Surface) -> None:
         super().__init__(grid=grid, screen=screen)
+        spawn_x: int = gconf.pacman_spawn_x
+        # une case du '42' est fermee : on decale le spawn a droite
+        while grid[gconf.pacman_spawn_y][spawn_x] == 15:
+            spawn_x = (spawn_x + 1) % len(grid[0])
         self.spawn_x = (
-            (gconf.pacman_spawn_x * self.cell_size) + (self.cell_size // 2) + 1
+            (spawn_x * self.cell_size) + (self.cell_size // 2) + 1
         )
         self.spawn_y = (
             (gconf.pacman_spawn_y * self.cell_size) + (self.cell_size // 2) + 1
         )
-        self.x = (
-            (gconf.pacman_spawn_x * self.cell_size) + (self.cell_size // 2) + 1
-        )
-        self.y = (
-            (gconf.pacman_spawn_y * self.cell_size) + (self.cell_size // 2) + 1
-        )
+        self.x = self.spawn_x
+        self.y = self.spawn_y
         self.cheat_is_activate: bool = False
 
     def respawn(self) -> None:

@@ -92,7 +92,8 @@ def check_data(d: dict) -> dict:
     # cell
     data = "cell"
     try:
-        if not isinstance(d[data], int) or d[data] < 0:
+        # multiple de 4 : les fantomes avancent de 1, 2 ou 4 px
+        if not isinstance(d[data], int) or d[data] <= 0 or d[data] % 4:
             d[data] = 40
     except KeyError:
         d[data] = 40
@@ -100,10 +101,12 @@ def check_data(d: dict) -> dict:
     # speed
     data = "speed"
     try:
-        if not isinstance(d[data], int) or d[data] < 0:
-            d[data] = 5
+        # doit diviser cell, sinon pacman ne passe jamais au centre des cases
+        if (not isinstance(d[data], int) or d[data] <= 0
+                or d["cell"] % d[data]):
+            d[data] = 2
     except KeyError:
-        d[data] = 5
+        d[data] = 2
 
     # pacman_spawn_x
     data = "pacman_spawn_x"
@@ -119,11 +122,11 @@ def check_data(d: dict) -> dict:
     data = "pacman_spawn_y"
     try:
         if not isinstance(d[data], int):
-            d[data] = 8
+            d[data] = min(8, d["height"] - 1)
         elif not isinstance(d[data], int) or d[data] < 0 or d[data] > d["height"] - 1:
-            d[data] = 8
+            d[data] = min(8, d["height"] - 1)
     except KeyError:
-        d[data] = 8
+        d[data] = min(8, d["height"] - 1)
 
     # ghosts_spawn_x
     data = "ghosts_spawn_x"

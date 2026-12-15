@@ -87,6 +87,9 @@ def draw_pause(screen: pg.Surface, buttons: list) -> int:
         but[3].draw()
 
         for event in pg.event.get():
+            if event.type == pg.QUIT:
+                pg.event.post(event)  # traite par la boucle de jeu
+                return 3
             if event.type == pg.KEYDOWN:
                 if event.key == pg.K_DOWN:
                     focus_but(but, 1)

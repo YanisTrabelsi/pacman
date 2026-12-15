@@ -11,7 +11,8 @@ gconf: GameConfig = GameConfig()
 pg.init()
 
 screen: pg.Surface = pg.display.set_mode(
-    (gconf.cell * 20 + gconf.padding_x, gconf.cell * 20 + gconf.padding_y)
+    (gconf.cell * gconf.width + gconf.padding_x,
+     gconf.cell * gconf.height + gconf.padding_y)
 )
 clock: pg.time.Clock = pg.time.Clock()
 
@@ -28,7 +29,6 @@ GHOST_RELEASE_DELAY: float = 2.0
 
 def instanciate_game() -> tuple[Game, Pacman]:
     maze = MazeGenerator(size=(gconf.width, gconf.height), seed=gconf.seed)
-    maze.generate()
     grid = maze.maze
     game = Game(screen, grid)
     pacman: Pacman = Pacman(grid, screen)
@@ -90,6 +90,7 @@ def main() -> int:
 
                 for event in pg.event.get():
                     if event.type == pg.QUIT:
+                        ingame = False
                         running = False
                     if event.type == pg.KEYDOWN:
                         if event.key == pg.K_q:
@@ -101,12 +102,12 @@ def main() -> int:
                             )
                         if event.key == pg.K_p:
                             chrono.pause()
-                            input = draw_pause(screen, pause_ui)
-                            if input == 1:
+                            pause_input: int = draw_pause(screen, pause_ui)
+                            if pause_input == 1:
                                 draw_score(screen)
-                            if input == 2:
+                            if pause_input == 2:
                                 draw_instructions(screen)
-                            if input == 4:
+                            if pause_input == 4:
                                 game, pacman = instanciate_game()
                                 pacgums = game.pacgums
                                 menu_ui = game.menu_ui

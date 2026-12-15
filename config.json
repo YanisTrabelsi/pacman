@@ -3,7 +3,7 @@
     "width": 20,
     "height": 15,
     "lives": 3,
-    "pacgum": 300,
+    "pacgum": 1000,
     "points_per_pacgum": 10,
     "points_per_super_pacgum": 50,
     "rng_super_pacgum": false,

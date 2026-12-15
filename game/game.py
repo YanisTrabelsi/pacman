@@ -16,9 +16,9 @@ class Game():
         self.pause_ui: list = []
 
     def draw_maze(self) -> None:
-        y: int = gconf.padding_x // 2
+        y: int = gconf.padding_y // 2
         for line in self.grid:
-            x: int = gconf.padding_y // 2
+            x: int = gconf.padding_x // 2
             for cell in line:
                 if cell == 15:
                     pg.draw.rect(self.screen,
