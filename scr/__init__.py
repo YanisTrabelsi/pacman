@@ -8,14 +8,20 @@ from .scr_create_score_file import create_score_file
 from .scr_draw_pause import draw_pause
 from .scr_draw_pause import instanciate_pause_ui
 from .scr_draw_hud import draw_hud
+from .scr_draw_cheat import draw_cheat
+from .scr_touched_by_ghost import touched_by_ghost
 
-__all__ = ['check_pacgums_collision',
-           'get42_cells',
-           'draw_menu',
-           'instanciate_menu_ui',
-           'draw_instructions',
-           'draw_score',
-           'create_score_file',
-           'draw_pause',
-           'instanciate_pause_ui',
-           'draw_hud']
+__all__ = [
+    "check_pacgums_collision",
+    "get42_cells",
+    "draw_menu",
+    "instanciate_menu_ui",
+    "draw_instructions",
+    "draw_score",
+    "create_score_file",
+    "draw_pause",
+    "instanciate_pause_ui",
+    "draw_hud",
+    "draw_cheat",
+    "touched_by_ghost",
+]

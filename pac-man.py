@@ -10,22 +10,24 @@ gconf: GameConfig = GameConfig()
 
 pg.init()
 
-screen: pg.Surface = pg.display.set_mode((gconf.cell * 20 + gconf.padding_x,
-                                          gconf.cell * 20 + gconf.padding_y))
+screen: pg.Surface = pg.display.set_mode(
+    (gconf.cell * 20 + gconf.padding_x, gconf.cell * 20 + gconf.padding_y)
+)
 clock: pg.time.Clock = pg.time.Clock()
 
-GHOST_COLORS: list[tuple[int, int, int]] = [(255, 0, 0),
-                                            (255, 184, 255),
-                                            (0, 255, 255),
-                                            (255, 184, 82)]
+GHOST_COLORS: list[tuple[int, int, int]] = [
+    (255, 0, 0),
+    (255, 184, 255),
+    (0, 255, 255),
+    (255, 184, 82),
+]
 EDIBLE_GHOST_COLOR: tuple[int, int, int] = (33, 33, 255)
 EATEN_GHOST_COLOR: tuple[int, int, int] = (120, 120, 120)
 GHOST_RELEASE_DELAY: float = 2.0
 
 
 def instanciate_game() -> tuple[Game, Pacman]:
-    maze = MazeGenerator(size=(gconf.width, gconf.height),
-                         seed=gconf.seed)
+    maze = MazeGenerator(size=(gconf.width, gconf.height), seed=gconf.seed)
     maze.generate()
     grid = maze.maze
     game = Game(screen, grid)
@@ -35,42 +37,20 @@ def instanciate_game() -> tuple[Game, Pacman]:
     handler_superpacgum: Superpacgum = Superpacgum(grid, screen, game.pacgums)
     handler_superpacgum.instanciate()
     # un fantome dans chaque coin du labyrinthe
-    corners: list[tuple[int, int]] = [(0, 0),
-                                      (gconf.width - 1, 0),
-                                      (0, gconf.height - 1),
-                                      (gconf.width - 1, gconf.height - 1)]
+    corners: list[tuple[int, int]] = [
+        (0, 0),
+        (gconf.width - 1, 0),
+        (0, gconf.height - 1),
+        (gconf.width - 1, gconf.height - 1),
+    ]
     for corner_x, corner_y in corners:
         game.ghosts.append(Ghost(grid, screen, corner_x, corner_y))
     game.menu_ui = instanciate_menu_ui(screen)
     game.pause_ui = instanciate_pause_ui(screen)
-    # nouvelle partie : score et vies remis a zero
     GameConfig.score = 0
     GameConfig.lives = gconf.lives
 
     return game, pacman
-
-
-def touched_by_ghost(pacman: Pacman, ghosts: list) -> bool:
-    pacman_cell: tuple[int, int] = (pacman.x // gconf.cell,
-                                    pacman.y // gconf.cell)
-    for ghost in ghosts:
-        if ghost.is_edible or ghost.is_eaten:
-            continue
-        if (ghost.x // gconf.cell, ghost.y // gconf.cell) == pacman_cell:
-            return True
-    return False
-
-
-def draw_cheat(screen: pg.Surface) -> None:
-    cheattxt: TextArea = TextArea(screen,
-                                  (screen.get_rect().centerx,
-                                   gconf.cell * gconf.height
-                                   + gconf.padding_y // 2 + 20),
-                                  "CHEAT MODE",
-                                  20,
-                                  (255, 0, 0),
-                                  font="res/Emulogic-zrEw.ttf")
-    cheattxt.draw()
 
 
 def main() -> int:
@@ -143,8 +123,9 @@ def main() -> int:
                     if ghost.is_eaten and not was_eaten:
                         GameConfig.score += gconf.points_per_ghost
 
-                if (not pacman.cheat_is_activate
-                        and touched_by_ghost(pacman, ghosts)):
+                if not pacman.cheat_is_activate and touched_by_ghost(
+                    pacman, ghosts
+                ):
                     GameConfig.lives -= 1
                     if GameConfig.lives <= 0:
                         # game over : retour au menu avec une partie neuve
