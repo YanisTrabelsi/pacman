@@ -11,35 +11,41 @@ try:
 
         lines: list[str] = data.readlines()
         len_lines: int = len(lines) - 1
-        while '{' not in lines[0] or\
-                len(lines[1].translate(str.maketrans('', '', ', \n\t\r'))) < 3:
+        while (
+            "{" not in lines[0]
+            or len(lines[1].translate(str.maketrans("", "", ", \n\t\r"))) < 3
+        ):
             del lines[0]
             len_lines -= 1
             continue
 
         for i, line in enumerate(lines):
             if "{" in line or "}" in line:
-                if '{' in line:
+                if "{" in line:
                     lines[i] = "{"
-                if '}' in line:
+                if "}" in line:
                     lines[i] = "}"
-                    lines[i - 1] = lines[i - 1].replace(',', '')
-                    for e in lines[i + 1:]:
+                    lines[i - 1] = lines[i - 1].replace(",", "")
+                    for e in lines[i + 1 :]:
                         del lines[i + 1]
                         len_lines -= 1
                 continue
             try:
-                json.loads(f"{{{line.translate(str.maketrans('', '', ', \t\n'))}}}")
-                if ',' not in line:
+                json.loads(
+                    f"{{{line.translate(str.maketrans('', '', ', \t\n'))}}}"
+                )
+                if "," not in line:
                     if i == 0 or i == len_lines - 1:
                         continue
                     else:
-                        lines[i] = line.replace('\n', ',\n')
+                        lines[i] = line.replace("\n", ",\n")
             except json.JSONDecodeError:
                 del lines[i]
                 len_lines -= 1
                 print(f"\033[31m[Error]\033[0m {file} at line {i}")
-                print("\033[33m[Notice]\033[0m Deleted or Replaced by default value")
+                print(
+                    "\033[33m[Notice]\033[0m Deleted or Replaced by default value"
+                )
                 continue
         with open(file, "w") as f:
             for line in lines:
@@ -95,9 +101,10 @@ class GameConfig:
     pacman_spawn_y: int = d["pacman_spawn_y"]
     ghosts_spawn_x: int = d["ghosts_spawn_x"]
     ghosts_spawn_y: int = d["ghosts_spawn_y"]
-    score: int = 0
     padding_x: int = 200
     padding_y: int = 200
+    levels: int = 3
+    score: int = 0
 
 
 gconf: GameConfig = GameConfig()

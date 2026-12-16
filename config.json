@@ -3,7 +3,7 @@
     "width": 20,
     "height": 15,
     "lives": 3,
-    "pacgum": 1000,
+    "pacgum": 0,
     "points_per_pacgum": 10,
     "points_per_super_pacgum": 50,
     "rng_super_pacgum": false,
@@ -16,7 +16,8 @@
     "pacman_spawn_y": 8,
     "ghosts_spawn_x": 0,
     "ghosts_spawn_y": 0,
-    "score": 0,
     "padding_x": 200,
-    "padding_y": 200
+    "padding_y": 200,
+    "levels": 3,
+    "score": 0
 }
