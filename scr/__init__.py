@@ -10,6 +10,8 @@ from .scr_draw_pause import instanciate_pause_ui
 from .scr_draw_hud import draw_hud
 from .scr_draw_cheat import draw_cheat
 from .scr_touched_by_ghost import touched_by_ghost
+from .scr_game_over import display_game_over
+from .scr_victory_screen import display_victory
 
 __all__ = [
     "check_pacgums_collision",
@@ -24,4 +26,6 @@ __all__ = [
     "draw_hud",
     "draw_cheat",
     "touched_by_ghost",
+    "display_game_over",
+    "display_victory",
 ]
