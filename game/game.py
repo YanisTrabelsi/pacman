@@ -16,7 +16,7 @@ class Game():
         self.ghosts: list = []
         self.menu_ui: list = []
         self.pause_ui: list = []
-        self.current_level: int = 0
+        self.current_level: int = 1
 
     def draw_maze(self) -> None:
         y: int = gconf.padding_y // 2

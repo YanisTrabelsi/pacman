@@ -58,7 +58,6 @@ try:
             print(f"\033[31m[Error]\033[0m {e}")
             print("\033[33m[Notice]\033[0m Replaced by default value")
 except IndexError:
-    # fichier vide, sur une seule ligne ou illisible : pas de crash
     with open(file, "r") as data:
         try:
             d = json.load(data)
@@ -103,7 +102,7 @@ class GameConfig:
     ghosts_spawn_y: int = d["ghosts_spawn_y"]
     padding_x: int = 200
     padding_y: int = 200
-    levels: int = 3
+    levels: int = 4
     score: int = 0
 
 

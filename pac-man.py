@@ -28,9 +28,13 @@ EDIBLE_GHOST_COLOR: tuple[int, int, int] = (33, 33, 255)
 EATEN_GHOST_COLOR: tuple[int, int, int] = (120, 120, 120)
 GHOST_RELEASE_DELAY: float = 2.0
 
+maze = MazeGenerator(size=(gconf.width, gconf.height), seed=gconf.seed)
+i: int = 0
 
-def instanciate_game() -> Game:
-    maze = MazeGenerator(size=(gconf.width, gconf.height), seed=gconf.seed)
+def instanciate_game(maze: MazeGenerator) -> Game:
+    global i
+    i += 1
+    maze.generate(gconf.seed + i)
     grid = maze.maze
     game = Game(screen, grid)
     game.pacman = Pacman(grid, screen)
@@ -54,7 +58,7 @@ def instanciate_game() -> Game:
 
 
 def main() -> int:
-    game = instanciate_game()
+    game = instanciate_game(maze)
     menu_ui = game.menu_ui
     pause_ui = game.pause_ui
     chrono: Chrono = Chrono()
@@ -69,12 +73,12 @@ def main() -> int:
                 if is_win(game.pacgums):
                     if game.current_level == gconf.levels:
                         return 0
-                    game = change_level(game, instanciate_game)
+                    game = change_level(game, instanciate_game, maze)
 
                 screen.fill((0, 0, 0))
                 game.draw_maze()
                 eaten_gum = check_pacgums_collision(game.pacman, game.pacgums)
-                draw_hud(screen)
+                draw_hud(screen, game)
                 if isinstance(eaten_gum, Superpacgum):
                     for ghost in game.ghosts:
                         ghost.become_edible(chrono.elapsed())
@@ -117,7 +121,9 @@ def main() -> int:
                             if pause_input == 2:
                                 draw_instructions(screen)
                             if pause_input == 4:
-                                game = instanciate_game()
+                                global i
+                                i = 0
+                                game = instanciate_game(maze)
                                 game.pacgums = game.pacgums
                                 menu_ui = game.menu_ui
                                 pause_ui = game.pause_ui
@@ -138,8 +144,7 @@ def main() -> int:
                 ):
                     GameConfig.lives -= 1
                     if GameConfig.lives <= 0:
-                        # game over : retour au menu avec une partie neuve
-                        game = instanciate_game()
+                        game = instanciate_game(maze)
                         game.pacgums = game.pacgums
                         menu_ui = game.menu_ui
                         pause_ui = game.pause_ui
