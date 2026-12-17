@@ -31,6 +31,7 @@ GHOST_RELEASE_DELAY: float = 2.0
 maze = MazeGenerator(size=(gconf.width, gconf.height), seed=gconf.seed)
 i: int = 0
 
+
 def instanciate_game(maze: MazeGenerator) -> Game:
     global i
     i += 1
@@ -91,9 +92,7 @@ def main() -> int:
                     if ghost.is_eaten:
                         ghost.draw(EATEN_GHOST_COLOR)
                     elif ghost.is_edible:
-                        time_left: float = (
-                            ghost.edible_until - chrono.elapsed()
-                        )
+                        time_left: float = ghost.edible_until - chrono.elapsed()
                         if time_left < 2.0 and int(time_left * 4) % 2 == 0:
                             ghost.draw((255, 255, 255))
                         else:
@@ -144,6 +143,9 @@ def main() -> int:
                 ):
                     GameConfig.lives -= 1
                     if GameConfig.lives <= 0:
+                        name = display_game_over(screen)
+                        if name:
+                            get_and_update_highscore(name)
                         game = instanciate_game(maze)
                         game.pacgums = game.pacgums
                         menu_ui = game.menu_ui

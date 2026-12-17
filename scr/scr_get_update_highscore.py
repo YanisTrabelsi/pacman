@@ -1,14 +1,12 @@
 from game.game_config import GameConfig
 
-gconf = GameConfig()
+gconf = GameConfig
 
 
 def lire_scores() -> dict[str, int]:
     scores: dict[str, int] = {}
     try:
-        with open(
-            gconf.highscore_filename, "r", encoding="utf-8"
-        ) as highscore:
+        with open(gconf.highscore_filename, "r", encoding="utf-8") as highscore:
             for line in highscore:
                 nom, score = line.rsplit(":", 1)
                 scores[nom.strip()] = int(score)
@@ -22,9 +20,7 @@ def get_and_update_highscore(nom: str) -> dict[str, int]:
 
     scores[nom] = max(gconf.score, scores.get(nom, gconf.score))
 
-    scores = dict(
-        sorted(scores.items(), key=lambda item: item[1], reverse=True)[:10]
-    )
+    scores = dict(sorted(scores.items(), key=lambda item: item[1], reverse=True)[:10])
 
     with open(gconf.highscore_filename, "w", encoding="utf-8") as highscore:
         for player, score in scores.items():

@@ -1,8 +1,7 @@
 import pygame as pg
 from game.game_config import GameConfig
 
-
-gconf: GameConfig = GameConfig()
+gconf = GameConfig
 
 
 def display_game_over(screen: pg.Screen) -> str | None:
@@ -26,41 +25,41 @@ def display_game_over(screen: pg.Screen) -> str | None:
                     if event.unicode.isalnum():
                         user_text += event.unicode
 
-            screen.fill((0, 0, 0))
+        screen.fill((0, 0, 0))
 
-            TextArea(
-                screen,
-                (screen_width // 2, 50),
-                "Game Over!",
-                50,
-                (255, 0, 0),
-                font="res/Emulogic-zrEw.ttf",
-            ).draw()
+        TextArea(
+            screen,
+            (screen_width // 2, 50),
+            "Game Over!",
+            50,
+            (255, 0, 0),
+            font="res/Emulogic-zrEw.ttf",
+        ).draw()
 
-            TextArea(
-                screen,
-                (screen_width // 2, screen_height // 4),
-                f"Your score is : {gconf.score}",
-                30,
-                (255, 255, 0),
-                font="res/Emulogic-zrEw.ttf",
-            ).draw()
+        TextArea(
+            screen,
+            (screen_width // 2, screen_height // 4),
+            f"Your score is : {gconf.score}",
+            30,
+            (255, 255, 0),
+            font="res/Emulogic-zrEw.ttf",
+        ).draw()
 
-            TextArea(
-                screen,
-                (screen_width // 2, screen_height // 2.5),
-                "Write your name:",
-                20,
-                (255, 255, 255),
-                font="res/Emulogic-zrEw.ttf",
-            ).draw()
+        TextArea(
+            screen,
+            (screen_width // 2, screen_height // 2.5),
+            "Write your name:",
+            20,
+            (255, 255, 255),
+            font="res/Emulogic-zrEw.ttf",
+        ).draw()
 
-            TextArea(
-                screen,
-                (screen_width // 2, screen_height // 2),
-                user_text,
-                30,
-                (255, 255, 255),
-                font="res/Emulogic-zrEw.ttf",
-            ).draw()
-            pg.display.flip()
+        TextArea(
+            screen,
+            (screen_width // 2, screen_height // 2),
+            user_text,
+            30,
+            (255, 255, 255),
+            font="res/Emulogic-zrEw.ttf",
+        ).draw()
+        pg.display.flip()
