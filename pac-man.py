@@ -6,7 +6,7 @@ from game.game import Game
 from game.game_config import GameConfig
 
 
-gconf: GameConfig = GameConfig()
+gconf = GameConfig
 
 pg.init()
 
@@ -28,12 +28,16 @@ EDIBLE_GHOST_COLOR: tuple[int, int, int] = (33, 33, 255)
 EATEN_GHOST_COLOR: tuple[int, int, int] = (120, 120, 120)
 GHOST_RELEASE_DELAY: float = 2.0
 
+maze = MazeGenerator(size=(gconf.width, gconf.height), seed=gconf.seed)
+i: int = 0
 
-def instanciate_game() -> tuple[Game, Pacman]:
-    maze = MazeGenerator(size=(gconf.width, gconf.height), seed=gconf.seed)
+def instanciate_game(maze: MazeGenerator) -> Game:
+    global i
+    i += 1
+    maze.generate(gconf.seed + i)
     grid = maze.maze
     game = Game(screen, grid)
-    pacman: Pacman = Pacman(grid, screen)
+    game.pacman = Pacman(grid, screen)
     handler_pacgum: Pacgum = Pacgum(grid, screen)
     game.pacgums = handler_pacgum.instanciate()
     handler_superpacgum: Superpacgum = Superpacgum(grid, screen, game.pacgums)
@@ -50,16 +54,13 @@ def instanciate_game() -> tuple[Game, Pacman]:
     game.pause_ui = instanciate_pause_ui(screen)
     GameConfig.score = 0
     GameConfig.lives = gconf.lives
-
-    return game, pacman
+    return game
 
 
 def main() -> int:
-    game, pacman = instanciate_game()
-    pacgums = game.pacgums
+    game = instanciate_game(maze)
     menu_ui = game.menu_ui
     pause_ui = game.pause_ui
-    ghosts = game.ghosts
     chrono: Chrono = Chrono()
 
     running: bool = True
@@ -69,19 +70,24 @@ def main() -> int:
             ingame: bool = True
             chrono.start()
             while ingame:
+                if is_win(game.pacgums):
+                    if game.current_level == gconf.levels:
+                        return 0
+                    game = change_level(game, instanciate_game, maze)
+
                 screen.fill((0, 0, 0))
                 game.draw_maze()
-                eaten_gum = check_pacgums_collision(pacman, pacgums)
+                eaten_gum = check_pacgums_collision(game.pacman, game.pacgums)
+                draw_hud(screen, game)
                 if isinstance(eaten_gum, Superpacgum):
-                    for ghost in ghosts:
+                    for ghost in game.ghosts:
                         ghost.become_edible(chrono.elapsed())
-                draw_hud(screen)
-                if pacman.cheat_is_activate:
+                if game.pacman.cheat_is_activate:
                     draw_cheat(screen)
-                for gum in pacgums:
+                for gum in game.pacgums:
                     gum.draw()
-                pacman.draw((255, 255, 255))
-                for ghost, color in zip(ghosts, GHOST_COLORS):
+                game.pacman.draw((255, 255, 255))
+                for ghost, color in zip(game.ghosts, GHOST_COLORS):
                     if ghost.is_eaten:
                         ghost.draw(EATEN_GHOST_COLOR)
                     elif ghost.is_edible:
@@ -104,8 +110,8 @@ def main() -> int:
                             ingame = False
                             running = False
                         if event.key == pg.K_c:
-                            pacman.cheat_is_activate = (
-                                not pacman.cheat_is_activate
+                            game.pacman.cheat_is_activate = (
+                                not game.pacman.cheat_is_activate
                             )
                         if event.key == pg.K_p:
                             chrono.pause()
@@ -115,37 +121,38 @@ def main() -> int:
                             if pause_input == 2:
                                 draw_instructions(screen)
                             if pause_input == 4:
-                                game, pacman = instanciate_game()
-                                pacgums = game.pacgums
+                                global i
+                                i = 0
+                                game = instanciate_game(maze)
+                                game.pacgums = game.pacgums
                                 menu_ui = game.menu_ui
                                 pause_ui = game.pause_ui
                                 ghosts = game.ghosts
                                 chrono.start()
                             chrono.resume()
 
-                pacman.get_key_direction()  # recupere input et move le pacman
+                game.pacman.get_key_direction()
                 now: float = chrono.elapsed()
-                for ghost in ghosts:
+                for ghost in game.ghosts:
                     was_eaten: bool = ghost.is_eaten
-                    ghost.ghost_move((pacman.x, pacman.y), now)
+                    ghost.ghost_move((game.pacman.x, game.pacman.y), now)
                     if ghost.is_eaten and not was_eaten:
                         GameConfig.score += gconf.points_per_ghost
 
-                if not pacman.cheat_is_activate and touched_by_ghost(
-                    pacman, ghosts
+                if not game.pacman.cheat_is_activate and touched_by_ghost(
+                    game.pacman, game.ghosts
                 ):
                     GameConfig.lives -= 1
                     if GameConfig.lives <= 0:
-                        # game over : retour au menu avec une partie neuve
-                        game, pacman = instanciate_game()
-                        pacgums = game.pacgums
+                        game = instanciate_game(maze)
+                        game.pacgums = game.pacgums
                         menu_ui = game.menu_ui
                         pause_ui = game.pause_ui
                         ghosts = game.ghosts
                         ingame = False
                     else:
-                        pacman.respawn()
-                        for ghost in ghosts:
+                        game.pacman.respawn()
+                        for ghost in game.ghosts:
                             ghost.respawn(now + GHOST_RELEASE_DELAY)
                 clock.tick(60)
                 pg.display.flip()

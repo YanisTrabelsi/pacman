@@ -1,7 +1,7 @@
 import pygame as pg
 from game.game_config import GameConfig
 
-gconf: GameConfig = GameConfig()
+gconf = GameConfig
 
 
 def instanciate_scores_ui(screen: pg.Surface) -> bool:

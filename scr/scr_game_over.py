@@ -5,7 +5,7 @@ from game.game_config import GameConfig
 gconf: GameConfig = GameConfig()
 
 
-def display_game_over(screen: pg.Screen):
+def display_game_over(screen: pg.Screen) -> str | None:
     from obj import TextArea
 
     user_text: str = ""
@@ -23,7 +23,8 @@ def display_game_over(screen: pg.Screen):
                 elif event.key == pg.K_RETURN:
                     return user_text
                 elif len(user_text) <= 10:
-                    user_text += event.unicode
+                    if event.unicode.isalnum():
+                        user_text += event.unicode
 
             screen.fill((0, 0, 0))
 

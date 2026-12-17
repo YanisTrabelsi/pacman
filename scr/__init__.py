@@ -12,6 +12,8 @@ from .scr_draw_cheat import draw_cheat
 from .scr_touched_by_ghost import touched_by_ghost
 from .scr_game_over import display_game_over
 from .scr_victory_screen import display_victory
+from .scr_is_win import is_win
+from .scr_change_level import change_level
 
 __all__ = [
     "check_pacgums_collision",
@@ -28,4 +30,6 @@ __all__ = [
     "touched_by_ghost",
     "display_game_over",
     "display_victory",
+    "is_win",
+    "change_level",
 ]

@@ -3,7 +3,7 @@ from .obj_gum import Gum
 import pygame as pg
 import random as rd
 
-gconf: GameConfig = GameConfig()
+gconf = GameConfig
 
 
 class Superpacgum(Gum):

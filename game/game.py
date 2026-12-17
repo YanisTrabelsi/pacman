@@ -2,18 +2,21 @@ import pygame as pg
 from .game_config import GameConfig
 
 
-gconf: GameConfig = GameConfig()
+gconf = GameConfig
 
 
 class Game():
     def __init__(self, screen: pg.Surface, grid: list) -> None:
+        from obj import Pacman
         self.screen = screen
         self.grid = grid
         self.cell = gconf.cell
+        self.pacman: Pacman
         self.pacgums: list = []
         self.ghosts: list = []
         self.menu_ui: list = []
         self.pause_ui: list = []
+        self.current_level: int = 1
 
     def draw_maze(self) -> None:
         y: int = gconf.padding_y // 2
