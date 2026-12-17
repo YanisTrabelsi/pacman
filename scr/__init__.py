@@ -14,6 +14,7 @@ from .scr_game_over import display_game_over
 from .scr_victory_screen import display_victory
 from .scr_is_win import is_win
 from .scr_change_level import change_level
+from .scr_get_update_highscore import get_and_update_highscore
 
 __all__ = [
     "check_pacgums_collision",
@@ -32,4 +33,5 @@ __all__ = [
     "display_victory",
     "is_win",
     "change_level",
+    "get_and_update_highscore",
 ]
